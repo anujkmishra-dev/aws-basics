@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-ai-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-ai
+  template:
+    metadata:
+      labels:
+        app: devops-ai
+    spec:
+      containers:
+      - name: app
+        image: mydock8618/devops-ai-app:v1
+        ports:
+        - containerPort: 5000
